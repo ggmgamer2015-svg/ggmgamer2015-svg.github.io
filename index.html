@@ -12,27 +12,192 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
             min-height: 100vh;
             margin: 0;
+            padding: 40px 20px;
             text-align: center;
-            padding: 20px;
         }
         h1 {
             font-size: 3rem;
             margin-bottom: 10px;
             color: #58a6ff;
         }
-        p {
-            font-size: 1.2rem;
+        .intro {
+            font-size: 1.15rem;
             color: #8b949e;
             max-width: 550px;
             line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .chat-box {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 520px;
+            padding: 20px;
+            text-align: left;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+        .chat-header {
+            font-weight: bold;
+            color: #58a6ff;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #30363d;
+            padding-bottom: 8px;
+        }
+        #messages {
+            height: 250px;
+            overflow-y: auto;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .msg {
+            padding: 10px 14px;
+            border-radius: 8px;
+            max-width: 82%;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        .bot {
+            background-color: #21262d;
+            color: #e6edf3;
+            align-self: flex-start;
+        }
+        .user {
+            background-color: #238636;
+            color: #ffffff;
+            align-self: flex-end;
+        }
+        .input-row {
+            display: flex;
+            gap: 8px;
+        }
+        input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #30363d;
+            background-color: #0d1117;
+            color: #e6edf3;
+            font-size: 1rem;
+        }
+        button {
+            padding: 10px 16px;
+            border-radius: 6px;
+            border: none;
+            background-color: #58a6ff;
+            color: #0d1117;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #79c0ff;
         }
     </style>
 </head>
 <body>
     <h1>BFSI Hub</h1>
-    <p>Hey There! Welcome to the Official BFSI Hub! BFSI is a short OSC skit I made (BFSI stands for Battle For Stupid Island).</p>
+    <p class="intro">Hey There! Welcome to the Official BFSI Hub! BFSI is a short OSC skit I made (BFSI stands for Battle For Stupid Island).</p>
+
+    <div class="chat-box">
+        <div class="chat-header">Ask the BFSI Bot</div>
+        <div id="messages">
+            <div class="msg bot">Hey! Ask me anything about Battle For Stupid Island—like Episode 0, 1, 2, or 3, WiFi, Circle, Tree, Stikman, Trash Bag, Red Cup, or the raccoon!</div>
+        </div>
+        <div class="input-row">
+            <input type="text" id="userInput" placeholder="Ask about BFSI..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button onclick="sendMessage()">Ask</button>
+        </div>
+    </div>
+
+    <script>
+        const lore = [
+            {
+                keywords: ["episode 0", "ep 0", "zero", "prequel", "mister"],
+                answer: "Episode 0 is the 2-second prequel! It features a mysterious limbless white Circle saying 'You know what? Listen to me, mister!' before cutting off."
+            },
+            {
+                keywords: ["circle", "ball"],
+                answer: "Circle is a limbless white circle who appeared in Episode 0 and famously said, 'You know what? Listen to me, mister!'"
+            },
+            {
+                keywords: ["wifi", "host", "diamond", "802.11"],
+                answer: "WiFi is the host of BFSI! He is an IEEE 802.11 symbol (NOT a diamond, and WiFi doesn't stand for anything). He makes the contestants compete in 5 challenges for absolutely nothing except his entertainment, and threatened to break every bone in Stikman's body when Stikman asked for a prize."
+            },
+            {
+                keywords: ["tree"],
+                answer: "Tree is one of the main contestants! In Ep 1 he starts talking to Red Cup, in Ep 2 he warns Trash Bag about a raccoon in a dumpster, and in Ep 3 he refuses to do the Hunger Games and ends up up for elimination with Stikman after losing the snowball fight."
+            },
+            {
+                keywords: ["stikman", "stickman", "stick figure", "glasses"],
+                answer: "Stikman (spelled 'stikman' on the voting screen) is a stick figure wearing glasses. He asked WiFi for a prize in Episode 3, got threatened, and ended up up for elimination alongside Tree after Trash Bag sniped him in the snowball fight!"
+            },
+            {
+                keywords: ["trash bag", "trashbag", "dumpster"],
+                answer: "Trash Bag is an armless contestant! In Episode 2 he was digging in a dumpster ('cuz I'm a trash bag') until a raccoon got him. He survived to Episode 3 and somehow won the snowball fight challenge without arms, making him safe!"
+            },
+            {
+                keywords: ["red cup", "redcup", "voice actor"],
+                answer: "Red Cup appeared angry next to Tree in Episode 1, was lying flat on the ground in Episode 2, and missed Episode 3 completely because his voice actor wasn't there!"
+            },
+            {
+                keywords: ["raccoon"],
+                answer: "In Episode 2, Tree spotted a raccoon inside the dumpster right next to Trash Bag. Trash Bag screamed 'WHAT?!' and a title card read 'He was never seen again'—though he magically came back in Episode 3!"
+            },
+            {
+                keywords: ["episode 1", "ep 1", "first episode"],
+                answer: "Episode 1 is a super short clip where Tree smiles next to an angry Red Cup and yells 'Hey, you wanna...' right before it cuts off!"
+            },
+            {
+                keywords: ["episode 2", "ep 2", "second episode"],
+                answer: "In Episode 2, Stikman checks on a flattened Red Cup, and Tree finds Trash Bag digging in a dumpster—only for a raccoon to attack Trash Bag ('He was never seen again')."
+            },
+            {
+                keywords: ["episode 3", "ep 3", "third episode", "snowball", "challenge", "elimination", "vote"],
+                answer: "In Episode 3, WiFi becomes the host (while Red Cup's voice actor is missing) and hosts a snowball fight on a snowy mountain. Trash Bag wins with no arms, leaving Tree and Stikman up for elimination!"
+            },
+            {
+                keywords: ["character", "contestant", "cast", "who"],
+                answer: "The BFSI cast includes Host WiFi, contestants Tree, Stikman, Trash Bag, and Red Cup, plus Circle from Episode 0 and the dumpster raccoon from Episode 2!"
+            },
+            {
+                keywords: ["bfsi", "stand for", "what is", "about", "creator"],
+                answer: "BFSI stands for Battle For Stupid Island—a short OSC skit created by GGMGamer featuring WiFi, Tree, Stikman, Trash Bag, Red Cup, and Circle!"
+            }
+        ];
+
+        function sendMessage() {
+            const input = document.getElementById("userInput");
+            const text = input.value.trim();
+            if (!text) return;
+
+            addMessage(text, "user");
+            input.value = "";
+
+            const lower = text.toLowerCase();
+            let reply = "Hmm, I don't know about that yet! Try asking about Episode 0, 1, 2, or 3, WiFi, Circle, Tree, Stikman, Trash Bag, Red Cup, or the raccoon.";
+
+            for (const item of lore) {
+                if (item.keywords.some(word => lower.includes(word))) {
+                    reply = item.answer;
+                    break;
+                }
+            }
+
+            setTimeout(() => addMessage(reply, "bot"), 250);
+        }
+
+        function addMessage(text, sender) {
+            const messages = document.getElementById("messages");
+            const div = document.createElement("div");
+            div.className = "msg " + sender;
+            div.textContent = text;
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+        }
+    </script>
 </body>
 </html>
