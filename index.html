@@ -221,3 +221,37 @@
     </script>
 </body>
 </html>
+<div id="bfsi-ad" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);align-items:center;justify-content:center;z-index:9999;">
+    <div style="background:#161b22;border:2px solid #58a6ff;border-radius:12px;padding:20px;max-width:420px;width:90%;text-align:center;color:#e6edf3;box-shadow:0 10px 30px rgba(0,0,0,0.7);">
+        <div style="font-size:0.75rem;color:#8b949e;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Advertisement</div>
+        <video id="ad-video" src="ad.mp4" controls playsinline style="width:100%;border-radius:8px;background:#fff;"></video>
+        <br>
+        <button onclick="closeBfsiAd()" style="margin-top:14px;padding:10px 18px;border:none;border-radius:6px;background:#58a6ff;color:#0d1117;font-weight:bold;cursor:pointer;">Close Ad</button>
+    </div>
+</div>
+<script>
+    let msgCount = 0;
+    const origSend = sendMessage;
+    sendMessage = function() {
+        const val = document.getElementById("userInput").value.trim();
+        origSend();
+        if (val) {
+            msgCount++;
+            if (msgCount % 5 === 0) {
+                setTimeout(() => {
+                    const modal = document.getElementById("bfsi-ad");
+                    const vid = document.getElementById("ad-video");
+                    modal.style.display = "flex";
+                    vid.currentTime = 0;
+                    vid.play().catch(() => {});
+                }, 500);
+            }
+        }
+    };
+    function closeBfsiAd() {
+        const modal = document.getElementById("bfsi-ad");
+        const vid = document.getElementById("ad-video");
+        vid.pause();
+        modal.style.display = "none";
+    }
+</script>
