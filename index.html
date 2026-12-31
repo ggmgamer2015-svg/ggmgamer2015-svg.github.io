@@ -213,3 +213,137 @@
                 <line x1="158" y1="145" x2="158" y2="166" stroke="#000" stroke-width="3.5"/>
                 <ellipse cx="134" cy="166" rx="8" ry="3.5" fill="#000"/>
                 <ellipse cx="162" cy="166" rx="8" ry="3.5" fill="#000"/>
+                `,
+circle: `${bgScene}
+
+`
+};
+const lore = [
+{
+keywords: ["episode 4", "ep 4", "fourth episode", "upcoming", "next episode", "when"],
+charKey: "",
+label: "",
+answer: "Episode 4 is currently upcoming and in production! Stay tuned to see whether Tree or StikMan gets eliminated!"
+},
+{
+keywords: ["voice", "actor", "va", "grayson", "jessie", "stupid-studios"],
+charKey: "",
+label: "",
+answer: "GGMGamer (real name Grayson) voices Tree, TrashBag, and StikMan! Red Cup is voiced by Stupid-Studios- (Jessie)—which is why Red Cup missed Episode 3 when Jessie wasn't there."
+},
+{
+keywords: ["wifi", "wi-fi", "host", "diamond", "802.11"],
+charKey: "wifi",
+label: "Wi-Fi! (Host)",
+answer: "Wi-Fi is the host of BFSI! Personality: Bossy, impatient, and unhinged—he calls contestants idiots, makes them compete in 5 challenges for zero prize just for his entertainment, and threatened to break every bone in StikMan's body. Fun fact: he's an IEEE 802.11 symbol, NOT a diamond!"
+},
+{
+keywords: ["circle", "ball"],
+charKey: "circle",
+label: "Circle! (Episode 0)",
+answer: "Circle is a mysterious limbless white circle from Episode 0. Personality: Dramatic and serious—he appeared for 2 seconds just to say, 'You know what? Listen to me, mister!'"
+},
+{
+keywords: ["tree"],
+charKey: "tree",
+label: "Tree! (Voiced by GGMGamer / Grayson)",
+answer: "Tree is voiced by GGMGamer (Grayson). Personality: Social, blunt, and surprisingly sensible—he starts conversations with everyone, calls TrashBag digging in a dumpster gross, and refuses to do the Hunger Games because he's seen the movie. He is currently up for elimination!"
+},
+{
+keywords: ["stikman", "stickman", "stick figure", "glasses"],
+charKey: "stikman",
+label: "StikMan! (Voiced by GGMGamer / Grayson)",
+answer: "StikMan is voiced by GGMGamer (Grayson). Personality: Nerdy, curious, and easily startled—he wears glasses, checks on injured friends, demands a prize from Wi-Fi (before immediately backing down when threatened), and is currently up for elimination alongside Tree!"
+},
+{
+keywords: ["trash bag", "trashbag", "dumpster"],
+charKey: "trashbag",
+label: "TrashBag! (Voiced by GGMGamer / Grayson)",
+answer: "TrashBag is voiced by GGMGamer (Grayson). Personality: Goofy, chaotic, and cocky—he proudly digs through dumpsters ('cuz I'm a trash bag'), somehow survived a raccoon attack, and brags about being 'the best' after winning the snowball fight without arms!"
+},
+{
+keywords: ["red cup", "redcup"],
+charKey: "redcup",
+label: "Red Cup! (Voiced by Stupid-Studios- / Jessie)",
+answer: "Red Cup is voiced by Stupid-Studios- (Jessie). Personality: Grumpy and unlucky—he looked mad in Episode 1, ended up flattened on the ground in Episode 2, and missed Episode 3 completely because Jessie wasn't available to voice him!"
+},
+{
+keywords: ["episode 0", "ep 0", "zero", "prequel", "mister"],
+charKey: "circle",
+label: "Circle! (Episode 0)",
+answer: "Episode 0 is the 2-second prequel featuring Circle saying 'You know what? Listen to me, mister!' before cutting off."
+},
+{
+keywords: ["episode 1", "ep 1", "first episode"],
+charKey: "redcup",
+label: "Red Cup! (Episode 1)",
+answer: "Episode 1 is a 1-second clip where Tree smiles next to an angry Red Cup and yells 'Hey, you wanna...' right before it cuts off!"
+},
+{
+keywords: ["episode 2", "ep 2", "second episode", "raccoon"],
+charKey: "trashbag",
+label: "TrashBag! (Episode 2)",
+answer: "In Episode 2, StikMan checks on a flattened Red Cup, and Tree finds TrashBag digging in a dumpster—only for a raccoon to attack TrashBag ('He was never seen again')."
+},
+{
+keywords: ["episode 3", "ep 3", "third episode", "snowball", "challenge", "elimination", "vote"],
+charKey: "wifi",
+label: "Wi-Fi! (Episode 3)",
+answer: "In Episode 3, Wi-Fi becomes host (while Red Cup's voice actor Jessie is away) and runs a snowball fight on a snowy mountain. TrashBag wins with no arms, leaving Tree and StikMan up for elimination!"
+},
+{
+keywords: ["character", "contestant", "cast", "who", "personality", "personalities"],
+charKey: "",
+label: "",
+answer: "The cast includes Host Wi-Fi (bossy & unhinged), Tree (blunt & sensible), StikMan (nerdy & nervous), TrashBag (goofy & cocky), Red Cup (grumpy & unlucky), and Circle (dramatic)!"
+},
+{
+keywords: ["bfsi", "stand for", "what is", "about", "creator"],
+charKey: "",
+label: "",
+answer: "BFSI stands for Battle For Stupid Island—an OSC skit created by GGMGamer (Grayson) with Episode 4 currently in production!"
+}
+];
+function sendMessage() {
+const input = document.getElementById("userInput");
+const text = input.value.trim();
+if (!text) return;
+addMessage(text, "user");
+input.value = "";
+const lower = text.toLowerCase();
+let reply = "Hmm, I don't know about that yet! Try asking about Episode 0–4, voice actors, Tree, Wi-Fi, TrashBag, StikMan, Red Cup, or Circle.";
+let foundKey = "";
+let foundLabel = "";
+for (const item of lore) {
+if (item.keywords.some(word => lower.includes(word))) {
+reply = item.answer;
+foundKey = item.charKey;
+foundLabel = item.label;
+break;
+}
+}
+setTimeout(() => {
+addMessage(reply, "bot");
+updateCharacterBox(foundKey, foundLabel);
+}, 250);
+}
+function updateCharacterBox(charKey, labelText) {
+const box = document.getElementById("char-display");
+const container = document.getElementById("char-img-container");
+const label = document.getElementById("char-label");
+if (charKey && charSVGs[charKey]) {
+container.innerHTML = charSVGs[charKey];
+label.textContent = labelText;
+box.style.display = "block";
+} else {
+box.style.display = "none";
+}
+}
+function addMessage(text, sender) {
+const messages = document.getElementById("messages");
+const div = document.createElement("div");
+div.className = "msg " + sender;
+div.textContent = text;
+messages.appendChild(div);
+messages.scrollTop = messages.scrollHeight;
+}
