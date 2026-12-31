@@ -46,7 +46,6 @@
             border-bottom: 1px solid #30363d;
             padding-bottom: 8px;
         }
-        /* Character Image Box */
         #char-display {
             display: none;
             background-color: #0d1117;
@@ -141,209 +140,84 @@
             <button onclick="sendMessage()">Ask</button>
         </div>
     </div>
-
     <script>
-        const bgScene = `
-            <rect width="300" height="220" fill="#99fff3"/>
-            <path d="M0 165 Q 50 155 110 165 Q 190 165 240 190 Q 275 198 300 195 L 300 220 L 0 220 Z" fill="#1eff00"/>
-        `;
+        const bgScene = '<rect width="300" height="220" fill="#99fff3"/><path d="M0 165 Q 50 155 110 165 Q 190 165 240 190 Q 275 198 300 195 L 300 220 L 0 220 Z" fill="#1eff00"/>';
 
         const charSVGs = {
-            tree: `<svg viewBox="0 0 300 220" xmlns="http://w3.org">${bgScene}
-                <path d="M115 166 Q 128 135 126 90 L 166 90 Q 164 135 177 166 Z" fill="#7a4400" stroke="#000" stroke-width="3.5"/>
-                <path d="M100 85 C 88 75, 95 55, 102 45 C 110 32, 130 35, 145 28 C 165 25, 192 32, 192 52 C 204 62, 198 85, 182 92 C 162 100, 120 98, 100 85 Z" fill="#0ca600" stroke="#000" stroke-width="3.5"/>
-                <circle cx="130" cy="108" r="2.2" fill="#000"/>
-                <circle cx="163" cy="108" r="2.2" fill="#000"/>
-                <path d="M133 116 Q 148 115 163 118 Q 162 130 147 130 Q 132 128 133 116 Z" fill="#000"/>
-                <text x="172" y="116" fill="#0ca600" font-family="sans-serif" font-size="25" font-weight="bold" transform="rotate(22 172 116)">Tree!</text>
-            </svg>`,
+            tree: '<svg viewBox="0 0 300 220" xmlns="http://w3.org">' + bgScene + '<path d="M115 166 Q 128 135 126 90 L 166 90 Q 164 135 177 166 Z" fill="#7a4400" stroke="#000" stroke-width="3.5"/><path d="M100 85 C 88 75, 95 55, 102 45 C 110 32, 130 35, 145 28 C 165 25, 192 32, 192 52 C 204 62, 198 85, 182 92 C 162 100, 120 98, 100 85 Z" fill="#0ca600" stroke="#000" stroke-width="3.5"/><circle cx="130" cy="108" r="2.2" fill="#000"/><circle cx="163" cy="108" r="2.2" fill="#000"/><path d="M133 116 Q 148 115 163 118 Q 162 130 147 130 Q 132 128 133 116 Z" fill="#000"/><text x="172" y="116" fill="#0ca600" font-family="sans-serif" font-size="25" font-weight="bold" transform="rotate(22 172 116)">Tree!</text></svg>',
+            wifi: '<svg viewBox="0 0 300 220" xmlns="http://w3.org">' + bgScene + '<line x1="130" y1="138" x2="130" y2="166" stroke="#000" stroke-width="3.5"/><line x1="142" y1="132" x2="142" y2="165" stroke="#000" stroke-width="3.5"/><ellipse cx="126" cy="166" rx="9" ry="3.5" fill="#000"/><ellipse cx="139" cy="165" rx="9" ry="3.5" fill="#000"/><line x1="115" y1="108" x2="115" y2="128" stroke="#000" stroke-width="3"/><circle cx="115" cy="130" r="3.5" fill="#000"/><line x1="158" y1="114" x2="158" y2="132" stroke="#000" stroke-width="3"/><circle cx="158" cy="134" r="3.5" fill="#000"/><path d="M104 92 Q 140 82 180 96 L 134 144 Z" fill="#e6f0ff" stroke="#000" stroke-width="3"/><circle cx="131" cy="102" r="6.5" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="133" cy="102" r="2.5" fill="#000"/><circle cx="148" cy="103" r="6.5" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="146" cy="103" r="2.5" fill="#000"/><path d="M126 113 L 154 117 M 126 113 Q 133 124 142 116 Z" fill="#fff" stroke="#000" stroke-width="2.2"/><text x="115" y="75" fill="#5e17eb" font-family="sans-serif" font-size="23" font-weight="bold" transform="rotate(12 115 75) scale(1.3, 0.85)">Wi-Fi!</text></svg>',
+            trashbag: '<svg viewBox="0 0 300 220" xmlns="http://w3.org">' + bgScene + '<line x1="88" y1="138" x2="88" y2="168" stroke="#000" stroke-width="4"/><line x1="110" y1="138" x2="110" y2="168" stroke="#000" stroke-width="4"/><ellipse cx="81" cy="168" rx="12" ry="4.5" fill="#000"/><ellipse cx="104" cy="168" rx="12" ry="4.5" fill="#000"/><path d="M68 106 L 54 134" stroke="#000" stroke-width="4"/><circle cx="53" cy="136" r="6" fill="#000"/><path d="M132 106 L 146 134" stroke="#000" stroke-width="4"/><circle cx="147" cy="136" r="6" fill="#000"/><path d="M84 82 C 75 62, 92 58, 95 72 C 102 60, 114 68, 106 82 C 128 88, 142 115, 132 135 C 122 146, 76 146, 66 135 C 56 115, 70 88, 84 82 Z" fill="#000"/><path d="M82 95 L 93 101 L 82 107" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M118 95 L 107 101 L 118 107" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M90 112 Q 103 108 114 114 Q 112 132 98 130 Q 88 126 90 112 Z" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M94 112 L 97 118 L 101 112" fill="none" stroke="#fff" stroke-width="2"/><text x="118" y="75" fill="#709490" font-family="sans-serif" font-size="22" font-weight="bold" transform="rotate(16 118 75)">TrashBag!</text></svg>',
+            stikman: '<svg viewBox="0 0 300 220" xmlns="http://w3.org">' + bgScene + '<circle cx="105" cy="75" r="21" fill="none" stroke="#000" stroke-width="3.5"/><rect x="91" y="69" width="10" height="8" fill="none" stroke="#000" stroke-width="2"/><rect x="108" y="70" width="10" height="8" fill="none" stroke="#000" stroke-width="2"/><line x1="101" y1="73" x2="108" y2="73" stroke="#000" stroke-width="2"/><circle cx="96" cy="73" r="1.5" fill="#000"/><circle cx="113" cy="74" r="1.5" fill="#000"/><line x1="101" y1="96" x2="94" y2="136" stroke="#000" stroke-width="3.5"/><line x1="101" y1="96" x2="80" y2="128" stroke="#000" stroke-width="3"/><line x1="101" y1="96" x2="112" y2="128" stroke="#000" stroke-width="3"/><line x1="94" y1="136" x2="70" y2="169" stroke="#000" stroke-width="3.5"/><line x1="94" y1="136" x2="104" y2="173" stroke="#000" stroke-width="3.5"/><text x="22" y="42" fill="#f5ff00" font-family="sans-serif" font-size="22" font-weight="bold" transform="rotate(14 22 42) scale(1.3, 0.85)">StikMan</text></svg>',
+            redcup: '<svg viewBox="0 0 300 220" xmlns="http://w3.org">' + bgScene + '<line x1="138" y1="145" x2="138" y2="166" stroke="#000" stroke-width="3.5"/><line x1="158" y1="145" x2="158" y2="166" stroke="#000" stroke-width="3.5"/><ellipse cx="134" cy="166" rx="8" ry="3.5" fill="#000"/><ellipse cx="162" cy="166" rx="8" ry="3.5" fill="#000"/><line x1="126" y1="115" x2="112" y2="134" stroke="#000" stroke-width="3"/><circle cx="111" cy="136" r="4" fill="#000"/><line x1="170" y1="115" x2="184" y2="134" stroke="#000" stroke-width="3"/><circle cx="185" cy="136" r="4" fill="#000"/><path d="M123 90 L 173 90 L 167 146 L 129 146 Z" fill="#e61919" stroke="#000" stroke-width="3"/><ellipse cx="148" cy="90" rx="25" ry="6" fill="#990000" stroke="#000" stroke-width="3"/><line x1="135" y1="106" x2="144" y2="111" stroke="#000" stroke-width="2.5"/><line x1="161" y1="106" x2="152" y2="111" stroke="#000" stroke-width="2.5"/><circle cx="140" cy="113" r="2.2" fill="#000"/><circle cx="156" cy="113" r="2.2" fill="#000"/><path d="M141 128 Q 148 122 155 128" fill="none" stroke="#000" stroke-width="2.5"/><text x="176" y="102" fill="#e61919" font-family="sans-serif" font-size="22" font-weight="bold" transform="rotate(15 176 102)">Red Cup!</text></svg>',
+            circle: '<svg viewBox="0 0 300 220" xmlns="http://w3.org">' + bgScene + '<circle cx="145" cy="115" r="32" fill="#ffffff" stroke="#000" stroke-width="3.5"/><path d="M135 122 Q 145 119 155 122" fill="none" stroke="#000" stroke-width="2.5"/><text x="178" y="95" fill="#000000" font-family="sans-serif" font-size="22" font-weight="bold" transform="rotate(15 178 95)">Circle!</text></svg>'
+        };
+        const lore = [
+            { keywords: ["episode 4", "ep 4", "fourth episode", "upcoming", "next episode", "when"], charKey: "", label: "", answer: "Episode 4 is currently upcoming and in production! Stay tuned to see whether Tree or StikMan gets eliminated!" },
+            { keywords: ["voice", "actor", "va", "grayson", "jessie", "stupid-studios"], charKey: "", label: "", answer: "GGMGamer (real name Grayson) voices Tree, TrashBag, and StikMan! Red Cup is voiced by Stupid-Studios- (Jessie)—which is why Red Cup missed Episode 3 when Jessie wasn't there." },
+            { keywords: ["wifi", "wi-fi", "host", "diamond", "802.11"], charKey: "wifi", label: "Wi-Fi! (Host)", answer: "Wi-Fi is the host of BFSI! Personality: Bossy, impatient, and unhinged—he calls contestants idiots, makes them compete in 5 challenges for zero prize just for his entertainment, and threatened to break every bone in StikMan's body. Fun fact: he's an IEEE 802.11 symbol, NOT a diamond!" },
+            { keywords: ["circle", "ball"], charKey: "circle", label: "Circle! (Episode 0)", answer: "Circle is a mysterious limbless white circle from Episode 0. Personality: Dramatic and serious—he appeared for 2 seconds just to say, 'You know what? Listen to me, mister!'" },
+            { keywords: ["tree"], charKey: "tree", label: "Tree! (Voiced by GGMGamer / Grayson)", answer: "Tree is voiced by GGMGamer (Grayson). Personality: Social, blunt, and surprisingly sensible—he starts conversations with everyone, calls TrashBag digging in a dumpster gross, and refuses to do the Hunger Games because he's seen the movie. He is currently up for elimination!" },
+            { keywords: ["stikman", "stickman", "stick figure", "glasses"], charKey: "stikman", label: "StikMan! (Voiced by GGMGamer / Grayson)", answer: "StikMan is voiced by GGMGamer (Grayson). Personality: Nerdy, curious, and easily startled—he wears glasses, checks on injured friends, demands a prize from Wi-Fi (before immediately backing down when threatened), and is currently up for elimination alongside Tree!" },
+            { keywords: ["trash bag", "trashbag", "dumpster"], charKey: "trashbag", label: "TrashBag! (Voiced by GGMGamer / Grayson)", answer: "TrashBag is voiced by GGMGamer (Grayson). Personality: Goofy, chaotic, and cocky—he proudly digs through dumpsters ('cuz I'm a trash bag'), somehow survived a raccoon attack, and brags about being 'the best' after winning the snowball fight without arms!" },
+            { keywords: ["red cup", "redcup"], charKey: "redcup", label: "Red Cup! (Voiced by Stupid-Studios- / Jessie)", answer: "Red Cup is voiced by Stupid-Studios- (Jessie). Personality: Grumpy and unlucky—he looked mad in Episode 1, ended up flattened on the ground in Episode 2, and missed Episode 3 completely because Jessie wasn't available to voice him!" },
+            { keywords: ["episode 0", "ep 0", "zero", "prequel", "mister"], charKey: "circle", label: "Circle! (Episode 0)", answer: "Episode 0 is the 2-second prequel featuring Circle saying 'You know what? Listen to me, mister!' before cutting off." },
+            { keywords: ["episode 1", "ep 1", "first episode"], charKey: "redcup", label: "Red Cup! (Episode 1)", answer: "Episode 1 is a 1-second clip where Tree smiles next to an angry Red Cup and yells 'Hey, you wanna...' right before it cuts off!" },
+            { keywords: ["episode 2", "ep 2", "second episode", "raccoon"], charKey: "trashbag", label: "TrashBag! (Episode 2)", answer: "In Episode 2, StikMan checks on a flattened Red Cup, and Tree finds TrashBag digging in a dumpster—only for a raccoon to attack TrashBag ('He was never seen again')." },
+            { keywords: ["episode 3", "ep 3", "third episode", "snowball", "challenge", "elimination", "vote"], charKey: "wifi", label: "Wi-Fi! (Episode 3)", answer: "In Episode 3, Wi-Fi becomes host (while Red Cup's voice actor Jessie is away) and runs a snowball fight on a snowy mountain. TrashBag wins with no arms, leaving Tree and StikMan up for elimination!" },
+            { keywords: ["character", "contestant", "cast", "who", "personality", "personalities"], charKey: "", label: "", answer: "The cast includes Host Wi-Fi (bossy & unhinged), Tree (blunt & sensible), StikMan (nerdy & nervous), TrashBag (goofy & cocky), Red Cup (grumpy & unlucky), and Circle (dramatic)!" },
+            { keywords: ["bfsi", "stand for", "what is", "about", "creator"], charKey: "", label: "", answer: "BFSI stands for Battle For Stupid Island—an OSC skit created by GGMGamer (Grayson) with Episode 4 currently in production!" }
+        ];
 
-            wifi: `<svg viewBox="0 0 300 220" xmlns="http://w3.org">${bgScene}
-                <line x1="130" y1="138" x2="130" y2="166" stroke="#000" stroke-width="3.5"/>
-                <line x1="142" y1="132" x2="142" y2="165" stroke="#000" stroke-width="3.5"/>
-                <ellipse cx="126" cy="166" rx="9" ry="3.5" fill="#000"/>
-                <ellipse cx="139" cy="165" rx="9" ry="3.5" fill="#000"/>
-                <line x1="115" y1="108" x2="115" y2="128" stroke="#000" stroke-width="3"/>
-                <circle cx="115" cy="130" r="3.5" fill="#000"/>
-                <line x1="158" y1="114" x2="158" y2="132" stroke="#000" stroke-width="3"/>
-                <circle cx="158" cy="134" r="3.5" fill="#000"/>
-                <path d="M104 92 Q 140 82 180 96 L 134 144 Z" fill="#e6f0ff" stroke="#000" stroke-width="3"/>
-                <circle cx="131" cy="102" r="6.5" fill="#fff" stroke="#000" stroke-width="2"/>
-                <circle cx="133" cy="102" r="2.5" fill="#000"/>
-                <circle cx="148" cy="103" r="6.5" fill="#fff" stroke="#000" stroke-width="2"/>
-                <circle cx="146" cy="103" r="2.5" fill="#000"/>
-                <path d="M126 113 L 154 117 M 126 113 Q 133 124 142 116 Z" fill="#fff" stroke="#000" stroke-width="2.2"/>
-                <text x="115" y="75" fill="#5e17eb" font-family="sans-serif" font-size="23" font-weight="bold" transform="rotate(12 115 75) scale(1.3, 0.85)">Wi-Fi!</text>
-            </svg>`,
+        function sendMessage() {
+            const input = document.getElementById("userInput");
+            const text = input.value.trim();
+            if (!text) return;
 
-            trashbag: `<svg viewBox="0 0 300 220" xmlns="http://w3.org">${bgScene}
-                <line x1="88" y1="138" x2="88" y2="168" stroke="#000" stroke-width="4"/>
-                <line x1="110" y1="138" x2="110" y2="168" stroke="#000" stroke-width="4"/>
-                <ellipse cx="81" cy="168" rx="12" ry="4.5" fill="#000"/>
-                <ellipse cx="104" cy="168" rx="12" ry="4.5" fill="#000"/>
-                <path d="M68 106 L 54 134" stroke="#000" stroke-width="4"/>
-                <circle cx="53" cy="136" r="6" fill="#000"/>
-                <path d="M132 106 L 146 134" stroke="#000" stroke-width="4"/>
-                <circle cx="147" cy="136" r="6" fill="#000"/>
-                <path d="M84 82 C 75 62, 92 58, 95 72 C 102 60, 114 68, 106 82 C 128 88, 142 115, 132 135 C 122 146, 76 146, 66 135 C 56 115, 70 88, 84 82 Z" fill="#000"/>
-                <path d="M82 95 L 93 101 L 82 107" fill="none" stroke="#fff" stroke-width="2.5"/>
-                <path d="M118 95 L 107 101 L 118 107" fill="none" stroke="#fff" stroke-width="2.5"/>
-                <path d="M90 112 Q 103 108 114 114 Q 112 132 98 130 Q 88 126 90 112 Z" fill="none" stroke="#fff" stroke-width="2.5"/>
-                <path d="M94 112 L 97 118 L 101 112" fill="none" stroke="#fff" stroke-width="2"/>
-                <text x="118" y="75" fill="#709490" font-family="sans-serif" font-size="22" font-weight="bold" transform="rotate(16 118 75)">TrashBag!</text>
-            </svg>`,
+            addMessage(text, "user");
+            input.value = "";
 
-            stikman: `<svg viewBox="0 0 300 220" xmlns="http://w3.org">${bgScene}
-                <circle cx="105" cy="75" r="21" fill="none" stroke="#000" stroke-width="3.5"/>
-                <rect x="91" y="69" width="10" height="8" fill="none" stroke="#000" stroke-width="2"/>
-                <rect x="108" y="70" width="10" height="8" fill="none" stroke="#000" stroke-width="2"/>
-                <line x1="101" y1="73" x2="108" y2="73" stroke="#000" stroke-width="2"/>
-                <circle cx="96" cy="73" r="1.5" fill="#000"/>
-                <circle cx="113" cy="74" r="1.5" fill="#000"/>
-                <line x1="101" y1="96" x2="94" y2="136" stroke="#000" stroke-width="3.5"/>
-                <line x1="101" y1="96" x2="80" y2="128" stroke="#000" stroke-width="3"/>
-                <line x1="101" y1="96" x2="112" y2="128" stroke="#000" stroke-width="3"/>
-                <line x1="94" y1="136" x2="70" y2="169" stroke="#000" stroke-width="3.5"/>
-                <line x1="94" y1="136" x2="104" y2="173" stroke="#000" stroke-width="3.5"/>
-                <text x="22" y="42" fill="#f5ff00" font-family="sans-serif" font-size="22" font-weight="bold" transform="rotate(14 22 42) scale(1.3, 0.85)">StikMan</text>
-            </svg>`,
+            const lower = text.toLowerCase();
+            let reply = "Hmm, I don't know about that yet! Try asking about Episode 0–4, voice actors, Tree, Wi-Fi, TrashBag, StikMan, Red Cup, or Circle.";
+            let foundKey = "";
+            let foundLabel = "";
 
-            redcup: `<svg viewBox="0 0 300 220" xmlns="http://w3.org">${bgScene}
-                <line x1="138" y1="145" x2="138" y2="166" stroke="#000" stroke-width="3.5"/>
-                <line x1="158" y1="145" x2="158" y2="166" stroke="#000" stroke-width="3.5"/>
-                <ellipse cx="134" cy="166" rx="8" ry="3.5" fill="#000"/>
-                <ellipse cx="162" cy="166" rx="8" ry="3.5" fill="#000"/>
-                `,
-circle: `${bgScene}
+            for (const item of lore) {
+                if (item.keywords.some(word => lower.includes(word))) {
+                    reply = item.answer;
+                    foundKey = item.charKey;
+                    foundLabel = item.label;
+                    break;
+                }
+            }
 
-`
-};
-const lore = [
-{
-keywords: ["episode 4", "ep 4", "fourth episode", "upcoming", "next episode", "when"],
-charKey: "",
-label: "",
-answer: "Episode 4 is currently upcoming and in production! Stay tuned to see whether Tree or StikMan gets eliminated!"
-},
-{
-keywords: ["voice", "actor", "va", "grayson", "jessie", "stupid-studios"],
-charKey: "",
-label: "",
-answer: "GGMGamer (real name Grayson) voices Tree, TrashBag, and StikMan! Red Cup is voiced by Stupid-Studios- (Jessie)—which is why Red Cup missed Episode 3 when Jessie wasn't there."
-},
-{
-keywords: ["wifi", "wi-fi", "host", "diamond", "802.11"],
-charKey: "wifi",
-label: "Wi-Fi! (Host)",
-answer: "Wi-Fi is the host of BFSI! Personality: Bossy, impatient, and unhinged—he calls contestants idiots, makes them compete in 5 challenges for zero prize just for his entertainment, and threatened to break every bone in StikMan's body. Fun fact: he's an IEEE 802.11 symbol, NOT a diamond!"
-},
-{
-keywords: ["circle", "ball"],
-charKey: "circle",
-label: "Circle! (Episode 0)",
-answer: "Circle is a mysterious limbless white circle from Episode 0. Personality: Dramatic and serious—he appeared for 2 seconds just to say, 'You know what? Listen to me, mister!'"
-},
-{
-keywords: ["tree"],
-charKey: "tree",
-label: "Tree! (Voiced by GGMGamer / Grayson)",
-answer: "Tree is voiced by GGMGamer (Grayson). Personality: Social, blunt, and surprisingly sensible—he starts conversations with everyone, calls TrashBag digging in a dumpster gross, and refuses to do the Hunger Games because he's seen the movie. He is currently up for elimination!"
-},
-{
-keywords: ["stikman", "stickman", "stick figure", "glasses"],
-charKey: "stikman",
-label: "StikMan! (Voiced by GGMGamer / Grayson)",
-answer: "StikMan is voiced by GGMGamer (Grayson). Personality: Nerdy, curious, and easily startled—he wears glasses, checks on injured friends, demands a prize from Wi-Fi (before immediately backing down when threatened), and is currently up for elimination alongside Tree!"
-},
-{
-keywords: ["trash bag", "trashbag", "dumpster"],
-charKey: "trashbag",
-label: "TrashBag! (Voiced by GGMGamer / Grayson)",
-answer: "TrashBag is voiced by GGMGamer (Grayson). Personality: Goofy, chaotic, and cocky—he proudly digs through dumpsters ('cuz I'm a trash bag'), somehow survived a raccoon attack, and brags about being 'the best' after winning the snowball fight without arms!"
-},
-{
-keywords: ["red cup", "redcup"],
-charKey: "redcup",
-label: "Red Cup! (Voiced by Stupid-Studios- / Jessie)",
-answer: "Red Cup is voiced by Stupid-Studios- (Jessie). Personality: Grumpy and unlucky—he looked mad in Episode 1, ended up flattened on the ground in Episode 2, and missed Episode 3 completely because Jessie wasn't available to voice him!"
-},
-{
-keywords: ["episode 0", "ep 0", "zero", "prequel", "mister"],
-charKey: "circle",
-label: "Circle! (Episode 0)",
-answer: "Episode 0 is the 2-second prequel featuring Circle saying 'You know what? Listen to me, mister!' before cutting off."
-},
-{
-keywords: ["episode 1", "ep 1", "first episode"],
-charKey: "redcup",
-label: "Red Cup! (Episode 1)",
-answer: "Episode 1 is a 1-second clip where Tree smiles next to an angry Red Cup and yells 'Hey, you wanna...' right before it cuts off!"
-},
-{
-keywords: ["episode 2", "ep 2", "second episode", "raccoon"],
-charKey: "trashbag",
-label: "TrashBag! (Episode 2)",
-answer: "In Episode 2, StikMan checks on a flattened Red Cup, and Tree finds TrashBag digging in a dumpster—only for a raccoon to attack TrashBag ('He was never seen again')."
-},
-{
-keywords: ["episode 3", "ep 3", "third episode", "snowball", "challenge", "elimination", "vote"],
-charKey: "wifi",
-label: "Wi-Fi! (Episode 3)",
-answer: "In Episode 3, Wi-Fi becomes host (while Red Cup's voice actor Jessie is away) and runs a snowball fight on a snowy mountain. TrashBag wins with no arms, leaving Tree and StikMan up for elimination!"
-},
-{
-keywords: ["character", "contestant", "cast", "who", "personality", "personalities"],
-charKey: "",
-label: "",
-answer: "The cast includes Host Wi-Fi (bossy & unhinged), Tree (blunt & sensible), StikMan (nerdy & nervous), TrashBag (goofy & cocky), Red Cup (grumpy & unlucky), and Circle (dramatic)!"
-},
-{
-keywords: ["bfsi", "stand for", "what is", "about", "creator"],
-charKey: "",
-label: "",
-answer: "BFSI stands for Battle For Stupid Island—an OSC skit created by GGMGamer (Grayson) with Episode 4 currently in production!"
-}
-];
-function sendMessage() {
-const input = document.getElementById("userInput");
-const text = input.value.trim();
-if (!text) return;
-addMessage(text, "user");
-input.value = "";
-const lower = text.toLowerCase();
-let reply = "Hmm, I don't know about that yet! Try asking about Episode 0–4, voice actors, Tree, Wi-Fi, TrashBag, StikMan, Red Cup, or Circle.";
-let foundKey = "";
-let foundLabel = "";
-for (const item of lore) {
-if (item.keywords.some(word => lower.includes(word))) {
-reply = item.answer;
-foundKey = item.charKey;
-foundLabel = item.label;
-break;
-}
-}
-setTimeout(() => {
-addMessage(reply, "bot");
-updateCharacterBox(foundKey, foundLabel);
-}, 250);
-}
-function updateCharacterBox(charKey, labelText) {
-const box = document.getElementById("char-display");
-const container = document.getElementById("char-img-container");
-const label = document.getElementById("char-label");
-if (charKey && charSVGs[charKey]) {
-container.innerHTML = charSVGs[charKey];
-label.textContent = labelText;
-box.style.display = "block";
-} else {
-box.style.display = "none";
-}
-}
-function addMessage(text, sender) {
-const messages = document.getElementById("messages");
-const div = document.createElement("div");
-div.className = "msg " + sender;
-div.textContent = text;
-messages.appendChild(div);
-messages.scrollTop = messages.scrollHeight;
-}
+            setTimeout(() => {
+                addMessage(reply, "bot");
+                updateCharacterBox(foundKey, foundLabel);
+            }, 250);
+        }
+
+        function updateCharacterBox(charKey, labelText) {
+            const box = document.getElementById("char-display");
+            const container = document.getElementById("char-img-container");
+            const label = document.getElementById("char-label");
+
+            if (charKey && charSVGs[charKey]) {
+                container.innerHTML = charSVGs[charKey];
+                label.textContent = labelText;
+                box.style.display = "block";
+            } else {
+                box.style.display = "none";
+            }
+        }
+
+        function addMessage(text, sender) {
+            const messages = document.getElementById("messages");
+            const div = document.createElement("div");
+            div.className = "msg " + sender;
+            div.textContent = text;
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+        }
+    </script>
+</body>
+</html>
