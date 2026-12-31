@@ -34,7 +34,7 @@
             border: 1px solid #30363d;
             border-radius: 12px;
             width: 100%;
-            max-width: 520px;
+            max-width: 540px;
             padding: 20px;
             text-align: left;
             box-shadow: 0 8px 24px rgba(0,0,0,0.4);
@@ -45,6 +45,14 @@
             margin-bottom: 12px;
             border-bottom: 1px solid #30363d;
             padding-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-header span {
+            font-size: 0.75rem;
+            color: #8b949e;
+            font-weight: normal;
         }
         #char-display {
             display: none;
@@ -69,19 +77,20 @@
             font-weight: bold;
         }
         #messages {
-            height: 240px;
+            height: 260px;
             overflow-y: auto;
             margin-bottom: 12px;
             display: flex;
             flex-direction: column;
             gap: 10px;
+            padding-right: 4px;
         }
         .msg {
             padding: 10px 14px;
             border-radius: 8px;
-            max-width: 82%;
+            max-width: 84%;
             font-size: 0.95rem;
-            line-height: 1.4;
+            line-height: 1.45;
         }
         .bot {
             background-color: #21262d;
@@ -92,6 +101,26 @@
             background-color: #238636;
             color: #ffffff;
             align-self: flex-end;
+        }
+        .suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .chip {
+            background-color: #21262d;
+            border: 1px solid #30363d;
+            color: #8b949e;
+            padding: 5px 10px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .chip:hover {
+            border-color: #58a6ff;
+            color: #e6edf3;
         }
         .input-row {
             display: flex;
@@ -106,7 +135,7 @@
             color: #e6edf3;
             font-size: 1rem;
         }
-        button {
+        button.ask-btn {
             padding: 10px 16px;
             border-radius: 6px;
             border: none;
@@ -115,7 +144,7 @@
             font-weight: bold;
             cursor: pointer;
         }
-        button:hover {
+        button.ask-btn:hover {
             background-color: #79c0ff;
         }
     </style>
@@ -125,7 +154,10 @@
     <p class="intro">Hey There! Welcome to the Official BFSI Hub! BFSI is a short OSC skit I made (BFSI stands for Battle For Stupid Island).</p>
 
     <div class="chat-box">
-        <div class="chat-header">Ask the BFSI Bot</div>
+        <div class="chat-header">
+            Ask the BFSI Bot
+            <span>Lore Engine v2.0</span>
+        </div>
         
         <div id="char-display">
             <div id="char-img-container"></div>
@@ -133,13 +165,31 @@
         </div>
 
         <div id="messages">
-            <div class="msg bot">Hey! Ask me about Episodes 0–4, voice actors, or any character (Tree, Wi-Fi, TrashBag, StikMan, Red Cup, Circle)!</div>
+            <div class="msg bot">Hey! I know everything about BFSI Episodes 0–4! Ask me about characters, quotes, challenge rules, who's up for elimination, or voice actors.</div>
         </div>
+
+        <div class="suggestions">
+            <button class="chip" onclick="quickAsk('Who is up for elimination?')">Up for elimination?</button>
+            <button class="chip" onclick="quickAsk('Tell me about Wi-Fi')">Who is Wi-Fi?</button>
+            <button class="chip" onclick="quickAsk('What happened in Episode 2?')">Ep 2 Dumpster & Raccoon</button>
+            <button class="chip" onclick="quickAsk('How did TrashBag win?')">Snowball Fight</button>
+        </div>
+
         <div class="input-row">
             <input type="text" id="userInput" placeholder="Ask about BFSI..." onkeypress="if(event.key==='Enter') sendMessage()">
-            <button onclick="sendMessage()">Ask</button>
+            <button class="ask-btn" onclick="sendMessage()">Ask</button>
         </div>
     </div>
+
+    <div id="bfsi-ad" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);align-items:center;justify-content:center;z-index:9999;">
+        <div style="background:#161b22;border:2px solid #58a6ff;border-radius:12px;padding:20px;max-width:420px;width:90%;text-align:center;color:#e6edf3;box-shadow:0 10px 30px rgba(0,0,0,0.7);">
+            <div style="font-size:0.75rem;color:#8b949e;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Advertisement</div>
+            <video id="ad-video" src="ad.mp4" controls playsinline style="width:100%;border-radius:8px;background:#fff;"></video>
+            <br>
+            <button onclick="closeBfsiAd()" style="margin-top:14px;padding:10px 18px;border:none;border-radius:6px;background:#58a6ff;color:#0d1117;font-weight:bold;cursor:pointer;">Close Ad</button>
+        </div>
+    </div>
+
     <script>
         const bgScene = '<rect width="300" height="220" fill="#99fff3"/><path d="M0 165 Q 50 155 110 165 Q 190 165 240 190 Q 275 198 300 195 L 300 220 L 0 220 Z" fill="#1eff00"/>';
 
@@ -152,21 +202,149 @@
             circle: '<svg viewBox="0 0 300 220" xmlns="http://w3.org">' + bgScene + '<circle cx="145" cy="115" r="32" fill="#ffffff" stroke="#000" stroke-width="3.5"/><path d="M135 122 Q 145 119 155 122" fill="none" stroke="#000" stroke-width="2.5"/><text x="178" y="95" fill="#000000" font-family="sans-serif" font-size="22" font-weight="bold" transform="rotate(15 178 95)">Circle!</text></svg>'
         };
         const lore = [
-            { keywords: ["episode 4", "ep 4", "fourth episode", "upcoming", "next episode", "when"], charKey: "", label: "", answer: "Episode 4 is currently upcoming and in production! Stay tuned to see whether Tree or StikMan gets eliminated!" },
-            { keywords: ["voice", "actor", "va", "grayson", "jessie", "stupid-studios"], charKey: "", label: "", answer: "GGMGamer (real name Grayson) voices Tree, TrashBag, and StikMan! Red Cup is voiced by Stupid-Studios- (Jessie)—which is why Red Cup missed Episode 3 when Jessie wasn't there." },
-            { keywords: ["wifi", "wi-fi", "host", "diamond", "802.11"], charKey: "wifi", label: "Wi-Fi! (Host)", answer: "Wi-Fi is the host of BFSI! Personality: Bossy, impatient, and unhinged—he calls contestants idiots, makes them compete in 5 challenges for zero prize just for his entertainment, and threatened to break every bone in StikMan's body. Fun fact: he's an IEEE 802.11 symbol, NOT a diamond!" },
-            { keywords: ["circle", "ball"], charKey: "circle", label: "Circle! (Episode 0)", answer: "Circle is a mysterious limbless white circle from Episode 0. Personality: Dramatic and serious—he appeared for 2 seconds just to say, 'You know what? Listen to me, mister!'" },
-            { keywords: ["tree"], charKey: "tree", label: "Tree! (Voiced by GGMGamer / Grayson)", answer: "Tree is voiced by GGMGamer (Grayson). Personality: Social, blunt, and surprisingly sensible—he starts conversations with everyone, calls TrashBag digging in a dumpster gross, and refuses to do the Hunger Games because he's seen the movie. He is currently up for elimination!" },
-            { keywords: ["stikman", "stickman", "stick figure", "glasses"], charKey: "stikman", label: "StikMan! (Voiced by GGMGamer / Grayson)", answer: "StikMan is voiced by GGMGamer (Grayson). Personality: Nerdy, curious, and easily startled—he wears glasses, checks on injured friends, demands a prize from Wi-Fi (before immediately backing down when threatened), and is currently up for elimination alongside Tree!" },
-            { keywords: ["trash bag", "trashbag", "dumpster"], charKey: "trashbag", label: "TrashBag! (Voiced by GGMGamer / Grayson)", answer: "TrashBag is voiced by GGMGamer (Grayson). Personality: Goofy, chaotic, and cocky—he proudly digs through dumpsters ('cuz I'm a trash bag'), somehow survived a raccoon attack, and brags about being 'the best' after winning the snowball fight without arms!" },
-            { keywords: ["red cup", "redcup"], charKey: "redcup", label: "Red Cup! (Voiced by Stupid-Studios- / Jessie)", answer: "Red Cup is voiced by Stupid-Studios- (Jessie). Personality: Grumpy and unlucky—he looked mad in Episode 1, ended up flattened on the ground in Episode 2, and missed Episode 3 completely because Jessie wasn't available to voice him!" },
-            { keywords: ["episode 0", "ep 0", "zero", "prequel", "mister"], charKey: "circle", label: "Circle! (Episode 0)", answer: "Episode 0 is the 2-second prequel featuring Circle saying 'You know what? Listen to me, mister!' before cutting off." },
-            { keywords: ["episode 1", "ep 1", "first episode"], charKey: "redcup", label: "Red Cup! (Episode 1)", answer: "Episode 1 is a 1-second clip where Tree smiles next to an angry Red Cup and yells 'Hey, you wanna...' right before it cuts off!" },
-            { keywords: ["episode 2", "ep 2", "second episode", "raccoon"], charKey: "trashbag", label: "TrashBag! (Episode 2)", answer: "In Episode 2, StikMan checks on a flattened Red Cup, and Tree finds TrashBag digging in a dumpster—only for a raccoon to attack TrashBag ('He was never seen again')." },
-            { keywords: ["episode 3", "ep 3", "third episode", "snowball", "challenge", "elimination", "vote"], charKey: "wifi", label: "Wi-Fi! (Episode 3)", answer: "In Episode 3, Wi-Fi becomes host (while Red Cup's voice actor Jessie is away) and runs a snowball fight on a snowy mountain. TrashBag wins with no arms, leaving Tree and StikMan up for elimination!" },
-            { keywords: ["character", "contestant", "cast", "who", "personality", "personalities"], charKey: "", label: "", answer: "The cast includes Host Wi-Fi (bossy & unhinged), Tree (blunt & sensible), StikMan (nerdy & nervous), TrashBag (goofy & cocky), Red Cup (grumpy & unlucky), and Circle (dramatic)!" },
-            { keywords: ["bfsi", "stand for", "what is", "about", "creator"], charKey: "", label: "", answer: "BFSI stands for Battle For Stupid Island—an OSC skit created by GGMGamer (Grayson) with Episode 4 currently in production!" }
+            // Specific Episode Events & Gags
+            {
+                keywords: ["elimination", "eliminated", "vote", "voting", "up for", "safe", "cliffhanger"],
+                charKey: "",
+                label: "",
+                answer: "At the end of Episode 3, TrashBag won immunity by winning the snowball fight! That means Tree and StikMan ('tree or stikman') are up for elimination—viewers have to wait until Episode 4 to see who gets out!"
+            },
+            {
+                keywords: ["snowball", "mountain", "challenge", "contest", "how did trashbag win", "no arms", "win"],
+                charKey: "trashbag",
+                label: "TrashBag! (Challenge 1 Winner)",
+                answer: "Challenge 1 was a snowball fight on a snowy mountain where the last person standing wins safety. Wi-Fi teleported everyone there. StikMan hit Tree first ('Aw, frick, you got me!'), and then TrashBag somehow hit StikMan and won—even though StikMan pointed out TrashBag doesn't even have arms!"
+            },
+            {
+                keywords: ["hunger games", "movie", "rejected", "original challenge"],
+                charKey: "tree",
+                label: "Tree! (Refused the Hunger Games)",
+                answer: "Wi-Fi originally wanted the first challenge to be the Hunger Games! Tree immediately shut it down, saying: 'Heck no! I watched that movie, I'm not doing that!' So Wi-Fi called him an idiot and changed it to a snowball fight."
+            },
+            {
+                keywords: ["raccoon", "dumpster", "never seen again", "digging"],
+                charKey: "trashbag",
+                label: "TrashBag! (Dumpster Diver)",
+                answer: "In Episode 2, Tree catches TrashBag digging inside a black dumpster. TrashBag says 'cuz I'm a trash bag,' right before Tree spots a raccoon inside the dumpster. TrashBag screams 'What?!' and a black title card reads: 'He was never seen again'—though he magically survived and showed up in Episode 3!"
+            },
+            {
+                keywords: ["diamond", "ieee", "802.11", "stand for", "symbol", "fun fact"],
+                charKey: "wifi",
+                label: "Wi-Fi! (IEEE 802.11 Symbol)",
+                answer: "TrashBag asked Wi-Fi if he was a diamond, which triggered a classic Wi-Fi rant: 'No, I am not a diamond! Do I look like a diamond? No, I'm an IEEE 802.11 symbol! And fun fact: Wi-Fi does not stand for anything!'"
+            },
+            {
+                keywords: ["prize", "5 challenges", "five challenges", "entertainment", "break every bone", "threat"],
+                charKey: "wifi",
+                label: "Wi-Fi! (Unhinged Host)",
+                answer: "Wi-Fi announced the contestants will compete in a series of 5 challenges 'for absolutely nothing except my entertainment.' When StikMan demanded a prize, Wi-Fi snapped: 'Shut up, stick figure, or I will break every bone in your body!' StikMan immediately backed down."
+            },
+            {
+                keywords: ["why is red cup gone", "missing", "flat", "flattened", "dead", "jessie"],
+                charKey: "redcup",
+                label: "Red Cup! (Missing in Ep 3)",
+                answer: "Red Cup got flattened on the ground in Episode 2 (StikMan asked Tree 'Is he okay?'). In Episode 3, StikMan thought Red Cup was dead, but Wi-Fi broke the fourth wall and explained Red Cup is just missing because his voice actor (Stupid-Studios- / Jessie) wasn't there to record!"
+            },
+            {
+                keywords: ["window", "story", "upside down", "opening", "intro"],
+                charKey: "tree",
+                label: "Tree! (Episode 3 Opening)",
+                answer: "Episode 3 opens with Tree standing completely upside down on his green leaves, telling a story: 'So then, I looked out my window and guess what I saw! I—this was crazy...' before getting interrupted by Wi-Fi's arrival."
+            },
+
+            // Full Episode Summaries
+            {
+                keywords: ["episode 0", "ep 0", "zero", "prequel", "mister"],
+                charKey: "circle",
+                label: "Circle! (Episode 0)",
+                answer: "Episode 0 is a 2-second prequel clip featuring Circle, a limbless white circle who dramatically says: 'You know what? Listen to me, mister!' right before the video cuts off."
+            },
+            {
+                keywords: ["episode 1", "ep 1", "first episode", "hey you wanna"],
+                charKey: "redcup",
+                label: "Red Cup! (Episode 1)",
+                answer: "Episode 1 is a 1-second clip showing a happy Tree standing next to an angry-looking Red Cup. Tree shouts 'Hey, you wanna—' right before it abruptly cuts off!"
+            },
+            {
+                keywords: ["episode 2", "ep 2", "second episode", "title screen", "intro music"],
+                charKey: "trashbag",
+                label: "TrashBag! (Episode 2)",
+                answer: "Episode 2 introduces StikMan checking on a flattened Red Cup with Tree ('I don't know, probably'), followed by the 'Battle for Stupid Island!' title screen. Then Tree finds TrashBag digging in a dumpster, only for a raccoon to appear and a screen to say 'He was never seen again.'"
+            },
+            {
+                keywords: ["episode 3", "ep 3", "third episode"],
+                charKey: "wifi",
+                label: "Wi-Fi! (Episode 3)",
+                answer: "In Episode 3, Wi-Fi introduces himself as host for 5 challenges with zero prize. After explaining Red Cup's voice actor is away and ditching a Hunger Games idea, Wi-Fi teleports Tree, StikMan, and TrashBag to a snowy mountain for a snowball fight. TrashBag wins armless, putting Tree and StikMan up for elimination!"
+            },
+            {
+                keywords: ["episode 4", "ep 4", "fourth episode", "upcoming", "next episode", "when"],
+                charKey: "",
+                label: "",
+                answer: "Episode 4 is currently in production! It will reveal the elimination votes between Tree and StikMan and feature the 2nd of Wi-Fi's 5 challenges."
+            },
+
+            // Characters & Cast
+            {
+                keywords: ["voice", "actor", "va", "grayson", "stupid-studios", "creator", "who made"],
+                charKey: "",
+                label: "",
+                answer: "BFSI was created by GGMGamer (Grayson), who voices Tree, TrashBag, and StikMan. Red Cup is voiced by Stupid-Studios- (Jessie)."
+            },
+            {
+                keywords: ["wifi", "wi-fi", "host"],
+                charKey: "wifi",
+                label: "Wi-Fi! (Host)",
+                answer: "Wi-Fi is the bossy, unhinged host of BFSI. He's a light-blue IEEE 802.11 symbol who forces contestants into 5 challenges just for his entertainment, threatens StikMan, and insists he is NOT a diamond."
+            },
+            {
+                keywords: ["tree"],
+                charKey: "tree",
+                label: "Tree! (Voiced by GGMGamer / Grayson)",
+                answer: "Tree (voiced by Grayson) is social, blunt, and the voice of reason. He checks on Red Cup, calls TrashBag digging in a dumpster gross, refuses to play the Hunger Games, and is currently up for elimination against StikMan!"
+            },
+            {
+                keywords: ["stikman", "stickman", "stick figure", "glasses"],
+                charKey: "stikman",
+                label: "StikMan! (Voiced by GGMGamer / Grayson)",
+                answer: "StikMan (voiced by Grayson) is nerdy, wears square glasses, and gets scared easily. He demanded a prize from Wi-Fi until Wi-Fi threatened to break his bones, got hit by an armless TrashBag in the snowball fight, and is now up for elimination!"
+            },
+            {
+                keywords: ["trash bag", "trashbag"],
+                charKey: "trashbag",
+                label: "TrashBag! (Voiced by GGMGamer / Grayson)",
+                answer: "TrashBag (voiced by Grayson) is goofy, chaotic, and cocky. He loves digging in dumpsters, survived a raccoon encounter in Ep 2, and bragged 'Yeah, I'm the best!' after winning the Ep 3 snowball fight with no arms."
+            },
+            {
+                keywords: ["red cup", "redcup"],
+                charKey: "redcup",
+                label: "Red Cup! (Voiced by Stupid-Studios- / Jessie)",
+                answer: "Red Cup (voiced by Jessie / Stupid-Studios-) is grumpy and unlucky. He glared at Tree in Ep 1, got flattened in Ep 2, and missed Ep 3 because Jessie wasn't there to record lines."
+            },
+            {
+                keywords: ["circle", "ball"],
+                charKey: "circle",
+                label: "Circle! (Episode 0)",
+                answer: "Circle is a dramatic, limbless white circle who appeared in the 2-second Episode 0 prequel to say: 'You know what? Listen to me, mister!'"
+            },
+            {
+                keywords: ["character", "contestant", "cast", "who", "all"],
+                charKey: "",
+                label: "",
+                answer: "The BFSI cast features Host Wi-Fi (bossy & unhinged), contestants Tree, StikMan, TrashBag, and Red Cup, plus Circle from Episode 0!"
+            },
+            {
+                keywords: ["bfsi", "what is", "about", "osc"],
+                charKey: "",
+                label: "",
+                answer: "BFSI (Battle For Stupid Island) is an Object Show Community (OSC) animated comedy skit created by GGMGamer (Grayson), where quirky characters compete in chaotic challenges hosted by Wi-Fi."
+            }
         ];
+        function quickAsk(question) {
+            const input = document.getElementById("userInput");
+            input.value = question;
+            sendMessage();
+        }
 
         function sendMessage() {
             const input = document.getElementById("userInput");
@@ -177,17 +355,30 @@
             input.value = "";
 
             const lower = text.toLowerCase();
-            let reply = "Hmm, I don't know about that yet! Try asking about Episode 0–4, voice actors, Tree, Wi-Fi, TrashBag, StikMan, Red Cup, or Circle.";
+            let bestMatch = null;
+            let highestScore = 0;
+
+            for (const item of lore) {
+                let score = 0;
+                for (const word of item.keywords) {
+                    if (lower.includes(word)) {
+                        score += word.length + (word.includes(" ") ? 5 : 0);
+                    }
+                }
+                if (score > highestScore) {
+                    highestScore = score;
+                    bestMatch = item;
+                }
+            }
+
+            let reply = "Hmm, I don't know about that yet! Try asking about Episode 0–4, the snowball fight, the raccoon, Wi-Fi's IEEE 802.11 rant, voice actors, or any character.";
             let foundKey = "";
             let foundLabel = "";
 
-            for (const item of lore) {
-                if (item.keywords.some(word => lower.includes(word))) {
-                    reply = item.answer;
-                    foundKey = item.charKey;
-                    foundLabel = item.label;
-                    break;
-                }
+            if (bestMatch && highestScore > 0) {
+                reply = bestMatch.answer;
+                foundKey = bestMatch.charKey;
+                foundLabel = bestMatch.label;
             }
 
             setTimeout(() => {
@@ -218,40 +409,32 @@
             messages.appendChild(div);
             messages.scrollTop = messages.scrollHeight;
         }
+
+        let msgCount = 0;
+        const origSend = sendMessage;
+        sendMessage = function() {
+            const val = document.getElementById("userInput").value.trim();
+            origSend();
+            if (val) {
+                msgCount++;
+                if (msgCount % 5 === 0) {
+                    setTimeout(() => {
+                        const modal = document.getElementById("bfsi-ad");
+                        const vid = document.getElementById("ad-video");
+                        modal.style.display = "flex";
+                        vid.currentTime = 0;
+                        vid.play().catch(() => {});
+                    }, 500);
+                }
+            }
+        };
+
+        function closeBfsiAd() {
+            const modal = document.getElementById("bfsi-ad");
+            const vid = document.getElementById("ad-video");
+            vid.pause();
+            modal.style.display = "none";
+        }
     </script>
 </body>
 </html>
-<div id="bfsi-ad" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);align-items:center;justify-content:center;z-index:9999;">
-    <div style="background:#161b22;border:2px solid #58a6ff;border-radius:12px;padding:20px;max-width:420px;width:90%;text-align:center;color:#e6edf3;box-shadow:0 10px 30px rgba(0,0,0,0.7);">
-        <div style="font-size:0.75rem;color:#8b949e;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Advertisement</div>
-        <video id="ad-video" src="ad.mp4" controls playsinline style="width:100%;border-radius:8px;background:#fff;"></video>
-        <br>
-        <button onclick="closeBfsiAd()" style="margin-top:14px;padding:10px 18px;border:none;border-radius:6px;background:#58a6ff;color:#0d1117;font-weight:bold;cursor:pointer;">Close Ad</button>
-    </div>
-</div>
-<script>
-    let msgCount = 0;
-    const origSend = sendMessage;
-    sendMessage = function() {
-        const val = document.getElementById("userInput").value.trim();
-        origSend();
-        if (val) {
-            msgCount++;
-            if (msgCount % 5 === 0) {
-                setTimeout(() => {
-                    const modal = document.getElementById("bfsi-ad");
-                    const vid = document.getElementById("ad-video");
-                    modal.style.display = "flex";
-                    vid.currentTime = 0;
-                    vid.play().catch(() => {});
-                }, 500);
-            }
-        }
-    };
-    function closeBfsiAd() {
-        const modal = document.getElementById("bfsi-ad");
-        const vid = document.getElementById("ad-video");
-        vid.pause();
-        modal.style.display = "none";
-    }
-</script>
