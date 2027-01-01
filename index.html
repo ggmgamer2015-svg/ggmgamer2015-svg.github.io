@@ -438,3 +438,259 @@
     </script>
 </body>
 </html>
+    <script>
+        const bgScene = '<rect width="300" height="220" fill="#99fff3"/><path d="M0 165 Q 50 155 110 165 Q 190 165 240 190 Q 275 198 300 195 L 300 220 L 0 220 Z" fill="#1eff00"/>';
+
+        const charSVGs = {
+            tree: '<svg viewBox="0 0 300 220" xmlns="http://w3.org">' + bgScene + '<path d="M115 166 Q 128 135 126 90 L 166 90 Q 164 135 177 166 Z" fill="#7a4400" stroke="#000" stroke-width="3.5"/><path d="M100 85 C 88 75, 95 55, 102 45 C 110 32, 130 35, 145 28 C 165 25, 192 32, 192 52 C 204 62, 198 85, 182 92 C 162 100, 120 98, 100 85 Z" fill="#0ca600" stroke="#000" stroke-width="3.5"/><circle cx="130" cy="108" r="2.2" fill="#000"/><circle cx="163" cy="108" r="2.2" fill="#000"/><path d="M133 116 Q 148 115 163 118 Q 162 130 147 130 Q 132 128 133 116 Z" fill="#000"/><text x="172" y="116" fill="#0ca600" font-family="sans-serif" font-size="25" font-weight="bold" transform="rotate(22 172 116)">Tree!</text></svg>',
+            wifi: '<svg viewBox="0 0 300 220" xmlns="http://w3.org">' + bgScene + '<line x1="130" y1="138" x2="130" y2="166" stroke="#000" stroke-width="3.5"/><line x1="142" y1="132" x2="142" y2="165" stroke="#000" stroke-width="3.5"/><ellipse cx="126" cy="166" rx="9" ry="3.5" fill="#000"/><ellipse cx="139" cy="165" rx="9" ry="3.5" fill="#000"/><line x1="115" y1="108" x2="115" y2="128" stroke="#000" stroke-width="3"/><circle cx="115" cy="130" r="3.5" fill="#000"/><line x1="158" y1="114" x2="158" y2="132" stroke="#000" stroke-width="3"/><circle cx="158" cy="134" r="3.5" fill="#000"/><path d="M104 92 Q 140 82 180 96 L 134 144 Z" fill="#e6f0ff" stroke="#000" stroke-width="3"/><circle cx="131" cy="102" r="6.5" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="133" cy="102" r="2.5" fill="#000"/><circle cx="148" cy="103" r="6.5" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="146" cy="103" r="2.5" fill="#000"/><path d="M126 113 L 154 117 M 126 113 Q 133 124 142 116 Z" fill="#fff" stroke="#000" stroke-width="2.2"/><text x="115" y="75" fill="#5e17eb" font-family="sans-serif" font-size="23" font-weight="bold" transform="rotate(12 115 75) scale(1.3, 0.85)">Wi-Fi!</text></svg>',
+            trashbag: '<svg viewBox="0 0 300 220" xmlns="http://w3.org">' + bgScene + '<line x1="88" y1="138" x2="88" y2="168" stroke="#000" stroke-width="4"/><line x1="110" y1="138" x2="110" y2="168" stroke="#000" stroke-width="4"/><ellipse cx="81" cy="168" rx="12" ry="4.5" fill="#000"/><ellipse cx="104" cy="168" rx="12" ry="4.5" fill="#000"/><path d="M68 106 L 54 134" stroke="#000" stroke-width="4"/><circle cx="53" cy="136" r="6" fill="#000"/><path d="M132 106 L 146 134" stroke="#000" stroke-width="4"/><circle cx="147" cy="136" r="6" fill="#000"/><path d="M84 82 C 75 62, 92 58, 95 72 C 102 60, 114 68, 106 82 C 128 88, 142 115, 132 135 C 122 146, 76 146, 66 135 C 56 115, 70 88, 84 82 Z" fill="#000"/><path d="M82 95 L 93 101 L 82 107" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M118 95 L 107 101 L 118 107" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M90 112 Q 103 108 114 114 Q 112 132 98 130 Q 88 126 90 112 Z" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M94 112 L 97 118 L 101 112" fill="none" stroke="#fff" stroke-width="2"/><text x="118" y="75" fill="#709490" font-family="sans-serif" font-size="22" font-weight="bold" transform="rotate(16 118 75)">TrashBag!</text></svg>',
+            stikman: '<svg viewBox="0 0 300 220" xmlns="http://w3.org">' + bgScene + '<circle cx="105" cy="75" r="21" fill="none" stroke="#000" stroke-width="3.5"/><rect x="91" y="69" width="10" height="8" fill="none" stroke="#000" stroke-width="2"/><rect x="108" y="70" width="10" height="8" fill="none" stroke="#000" stroke-width="2"/><line x1="101" y1="73" x2="108" y2="73" stroke="#000" stroke-width="2"/><circle cx="96" cy="73" r="1.5" fill="#000"/><circle cx="113" cy="74" r="1.5" fill="#000"/><line x1="101" y1="96" x2="94" y2="136" stroke="#000" stroke-width="3.5"/><line x1="101" y1="96" x2="80" y2="128" stroke="#000" stroke-width="3"/><line x1="101" y1="96" x2="112" y2="128" stroke="#000" stroke-width="3"/><line x1="94" y1="136" x2="70" y2="169" stroke="#000" stroke-width="3.5"/><line x1="94" y1="136" x2="104" y2="173" stroke="#000" stroke-width="3.5"/><text x="22" y="42" fill="#f5ff00" font-family="sans-serif" font-size="22" font-weight="bold" transform="rotate(14 22 42) scale(1.3, 0.85)">StikMan</text></svg>',
+            redcup: '<svg viewBox="0 0 300 220" xmlns="http://w3.org">' + bgScene + '<line x1="138" y1="145" x2="138" y2="166" stroke="#000" stroke-width="3.5"/><line x1="158" y1="145" x2="158" y2="166" stroke="#000" stroke-width="3.5"/><ellipse cx="134" cy="166" rx="8" ry="3.5" fill="#000"/><ellipse cx="162" cy="166" rx="8" ry="3.5" fill="#000"/><line x1="126" y1="115" x2="112" y2="134" stroke="#000" stroke-width="3"/><circle cx="111" cy="136" r="4" fill="#000"/><line x1="170" y1="115" x2="184" y2="134" stroke="#000" stroke-width="3"/><circle cx="185" cy="136" r="4" fill="#000"/><path d="M123 90 L 173 90 L 167 146 L 129 146 Z" fill="#e61919" stroke="#000" stroke-width="3"/><ellipse cx="148" cy="90" rx="25" ry="6" fill="#990000" stroke="#000" stroke-width="3"/><line x1="135" y1="106" x2="144" y2="111" stroke="#000" stroke-width="2.5"/><line x1="161" y1="106" x2="152" y2="111" stroke="#000" stroke-width="2.5"/><circle cx="140" cy="113" r="2.2" fill="#000"/><circle cx="156" cy="113" r="2.2" fill="#000"/><path d="M141 128 Q 148 122 155 128" fill="none" stroke="#000" stroke-width="2.5"/><text x="176" y="102" fill="#e61919" font-family="sans-serif" font-size="22" font-weight="bold" transform="rotate(15 176 102)">Red Cup!</text></svg>',
+            circle: '<svg viewBox="0 0 300 220" xmlns="http://w3.org">' + bgScene + '<circle cx="145" cy="115" r="32" fill="#ffffff" stroke="#000" stroke-width="3.5"/><path d="M135 122 Q 145 119 155 122" fill="none" stroke="#000" stroke-width="2.5"/><text x="178" y="95" fill="#000000" font-family="sans-serif" font-size="22" font-weight="bold" transform="rotate(15 178 95)">Circle!</text></svg>'
+        };
+        const lore = [
+            // World & Psychological Horror Premise
+            {
+                keywords: ["world", "island", "hell", "purgatory", "horror", "psychological", "stiff", "agony", "badly drawn", "trap", "trapped", "setting"],
+                charKey: "",
+                label: "",
+                answer: "Beneath its goofy surface, BFSI is a psychological horror story. Stupid Island is a distorted, badly drawn purgatory where broken people are trapped in stiff, crude object bodies that leave them in constant, 24/7 physical agony. Worse yet, death is impossible in this realm—meaning there is no escape from the pain or Wi-Fi's endless mind games."
+            },
+
+            // Specific Episode Events & Gags
+            {
+                keywords: ["elimination", "eliminated", "vote", "voting", "up for", "safe", "cliffhanger"],
+                charKey: "",
+                label: "",
+                answer: "At the end of Episode 3, TrashBag won immunity by winning the snowball fight! That means Tree and StikMan ('tree or stikman') are up for elimination—viewers have to wait until Episode 4 to see what happens to whoever loses."
+            },
+            {
+                keywords: ["snowball", "mountain", "challenge", "contest", "how did trashbag win", "no arms", "win"],
+                charKey: "trashbag",
+                label: "TrashBag! (Challenge 1 Winner)",
+                answer: "Challenge 1 was a snowball fight on a snowy mountain where the last person standing wins safety. Wi-Fi teleported everyone there. StikMan hit Tree first ('Aw, frick, you got me!'), and then TrashBag somehow hit StikMan and won—even though StikMan pointed out TrashBag doesn't even have arms!"
+            },
+            {
+                keywords: ["hunger games", "movie", "rejected", "original challenge"],
+                charKey: "tree",
+                label: "Tree! (Refused the Hunger Games)",
+                answer: "Wi-Fi originally wanted the first challenge to be the Hunger Games! Tree immediately shut it down, saying: 'Heck no! I watched that movie, I'm not doing that!' So Wi-Fi called him an idiot and changed it to a snowball fight."
+            },
+            {
+                keywords: ["raccoon", "dumpster", "never seen again", "digging"],
+                charKey: "trashbag",
+                label: "TrashBag! (Dumpster Diver)",
+                answer: "In Episode 2, Tree catches TrashBag digging inside a black dumpster. TrashBag says 'cuz I'm a trash bag,' right before Tree spots a raccoon inside the dumpster. TrashBag screams 'What?!' and a black title card reads: 'He was never seen again'—though because death is impossible on Stupid Island, he woke back up in Episode 3."
+            },
+            {
+                keywords: ["diamond", "ieee", "802.11", "stand for", "symbol", "fun fact"],
+                charKey: "wifi",
+                label: "Wi-Fi! (IEEE 802.11 Symbol)",
+                answer: "TrashBag asked Wi-Fi if he was a diamond, which triggered a classic Wi-Fi rant: 'No, I am not a diamond! Do I look like a diamond? No, I'm an IEEE 802.11 symbol! And fun fact: Wi-Fi does not stand for anything!'"
+            },
+            {
+                keywords: ["prize", "5 challenges", "five challenges", "entertainment", "break every bone", "threat"],
+                charKey: "wifi",
+                label: "Wi-Fi! (Unhinged Host)",
+                answer: "Wi-Fi announced the contestants will compete in a series of 5 challenges 'for absolutely nothing except my entertainment.' When StikMan demanded a prize—desperate for anything to fix his crushing debt—Wi-Fi's cheerful host mask slipped and he snapped: 'Shut up, stick figure, or I will break every bone in your body!'"
+            },
+            {
+                keywords: ["why is red cup gone", "missing", "flat", "flattened", "dead", "jessie"],
+                charKey: "redcup",
+                label: "Red Cup! (Missing in Ep 3)",
+                answer: "Red Cup got violently flattened on the ground in Episode 2 (StikMan asked Tree 'Is he okay?'). In Episode 3, StikMan hoped Red Cup had finally escaped through death, only for Wi-Fi to break the fourth wall and claim Red Cup's voice actor (Stupid-Studios- / Jessie) wasn't there to record."
+            },
+            {
+                keywords: ["window", "story", "upside down", "opening", "intro"],
+                charKey: "tree",
+                label: "Tree! (Episode 3 Opening)",
+                answer: "Episode 3 opens with Tree standing completely upside down on his green leaves, forcing a cheerful smile while telling a story: 'So then, I looked out my window and guess what I saw! I—this was crazy...' before getting interrupted by Wi-Fi's arrival."
+            },
+            // Full Episode Summaries
+            {
+                keywords: ["episode 0", "ep 0", "zero", "prequel", "mister"],
+                charKey: "circle",
+                label: "Circle! (Episode 0)",
+                answer: "Episode 0 is a 2-second prequel clip featuring Circle, a limbless white circle who dramatically says: 'You know what? Listen to me, mister!' right before the video cuts off."
+            },
+            {
+                keywords: ["episode 1", "ep 1", "first episode", "hey you wanna"],
+                charKey: "redcup",
+                label: "Red Cup! (Episode 1)",
+                answer: "Episode 1 is a 1-second clip showing Tree putting on a happy face next to a bitter, grieving Red Cup. Tree shouts 'Hey, you wanna—' right before it abruptly cuts off!"
+            },
+            {
+                keywords: ["episode 2", "ep 2", "second episode", "title screen", "intro music"],
+                charKey: "trashbag",
+                label: "TrashBag! (Episode 2)",
+                answer: "Episode 2 introduces StikMan checking on a flattened Red Cup with Tree ('I don't know, probably'), followed by the 'Battle for Stupid Island!' title screen. Then Tree finds TrashBag digging in a dumpster, only for a raccoon to appear and a screen to say 'He was never seen again.'"
+            },
+            {
+                keywords: ["episode 3", "ep 3", "third episode"],
+                charKey: "wifi",
+                label: "Wi-Fi! (Episode 3)",
+                answer: "In Episode 3, Wi-Fi introduces himself as host for 5 challenges with zero prize, dropping his friendly act to threaten StikMan. Wi-Fi then teleports Tree, StikMan, and TrashBag to a snowy mountain for a snowball fight. TrashBag wins armless, putting Tree and StikMan up for elimination!"
+            },
+            {
+                keywords: ["episode 4", "ep 4", "fourth episode", "upcoming", "next episode", "when"],
+                charKey: "",
+                label: "",
+                answer: "Episode 4 is currently in production! It will reveal the elimination votes between Tree and StikMan and feature the 2nd of Wi-Fi's 5 psychological challenges."
+            },
+
+            // Characters & Cast (Updated Psychological Horror Lore)
+            {
+                keywords: ["voice", "actor", "va", "grayson", "stupid-studios", "creator", "who made"],
+                charKey: "",
+                label: "",
+                answer: "BFSI was created by GGMGamer (Grayson), who voices Tree, TrashBag, and StikMan. Red Cup is voiced by Stupid-Studios- (Jessie)."
+            },
+            {
+                keywords: ["wifi", "wi-fi", "host"],
+                charKey: "wifi",
+                label: "Wi-Fi! (Sadistic Host Entity)",
+                answer: "Wi-Fi is a cruel, god-like entity disguised as a light-blue IEEE 802.11 symbol. He preys on people at their lowest points, trapping them inside this badly drawn, impossible-to-die hellscape to feed on their guilt and psychological torment. Though he puts on the act of a fun, upbeat game show host, his mask frequently slips—revealing his sadistic nature through sudden, violent threats."
+            },
+            {
+                keywords: ["tree"],
+                charKey: "tree",
+                label: "Tree! (Voiced by GGMGamer / Grayson)",
+                answer: "Tree (voiced by Grayson) is deeply depressed and consumed by grief after losing his entire family in a devastating fire. Despite the constant agony of his stiff body and his own trauma, he forces himself to act cheerful, upbeat, and supportive—desperately trying to keep his fellow contestants' spirits alive in a hopeless world."
+            },
+            {
+                keywords: ["stikman", "stickman", "stick figure", "glasses"],
+                charKey: "stikman",
+                label: "StikMan! (Voiced by GGMGamer / Grayson)",
+                answer: "StikMan (voiced by Grayson) was once a brilliant A+ student with a bright future, until he became buried under crushing, inescapable financial debt. Desperate for any way out, he was lured into Wi-Fi's trap—only to realize there is no prize money at all, leaving him anxious, exhausted, and stuck in constant physical pain."
+            },
+            {
+                keywords: ["trash bag", "trashbag"],
+                charKey: "trashbag",
+                label: "TrashBag! (Voiced by GGMGamer / Grayson)",
+                answer: "TrashBag (voiced by Grayson) is a gay man who was disowned and completely cut off by his wealthy family, plunging him into severe poverty and rough financial times. He masks his deep hurt and insecurity with chaotic humor, bravado, and dumpster-diving habits—literally reduced to a 'trash bag' by the people who were supposed to love him."
+            },
+            {
+                keywords: ["red cup", "redcup"],
+                charKey: "redcup",
+                label: "Red Cup! (Voiced by Stupid-Studios- / Jessie)",
+                answer: "Red Cup (voiced by Jessie / Stupid-Studios-) is a broken, grieving man haunted by dark, hopeless thoughts after tragically losing both his wife and child. Trapped in a distorted world where death is impossible, he endures both the crushing weight of his loss and the 24/7 physical torment of his stiff, crude form."
+            },
+            {
+                keywords: ["circle", "ball"],
+                charKey: "circle",
+                label: "Circle! (Episode 0)",
+                answer: "Circle is a mysterious, limbless white circle who appeared in the 2-second Episode 0 prequel to say: 'You know what? Listen to me, mister!'"
+            },
+            {
+                keywords: ["character", "contestant", "cast", "who", "all"],
+                charKey: "",
+                label: "",
+                answer: "The BFSI cast consists of tragic souls trapped by Wi-Fi (a sadistic god-like entity): Tree (grieving his family), StikMan (an A+ student crushed by debt), TrashBag (disowned by his rich family for being gay), and Red Cup (devastated by the loss of his wife and child), plus Circle from Episode 0."
+            },
+            {
+                keywords: ["bfsi", "what is", "about", "osc"],
+                charKey: "",
+                label: "",
+                answer: "BFSI (Battle For Stupid Island) is a psychological horror Object Show Community (OSC) series created by GGMGamer (Grayson). What looks like a silly, badly drawn competition is actually a torturous, impossible-to-die purgatory where broken people are trapped in agonizingly stiff bodies by Wi-Fi, a cruel entity who feeds on their guilt and despair."
+            }
+        ];
+
+        function quickAsk(question) {
+            const input = document.getElementById("userInput");
+            input.value = question;
+            sendMessage();
+        }
+
+        function sendMessage() {
+            const input = document.getElementById("userInput");
+            const text = input.value.trim();
+            if (!text) return;
+
+            addMessage(text, "user");
+            input.value = "";
+
+            const lower = text.toLowerCase();
+            let bestMatch = null;
+            let highestScore = 0;
+
+            for (const item of lore) {
+                let score = 0;
+                for (const word of item.keywords) {
+                    if (lower.includes(word)) {
+                        score += word.length + (word.includes(" ") ? 5 : 0);
+                    }
+                }
+                if (score > highestScore) {
+                    highestScore = score;
+                    bestMatch = item;
+                }
+            }
+
+            let reply = "Hmm, I don't know about that yet! Try asking about the world of Stupid Island, Episode 0–4, Wi-Fi, Tree, TrashBag, StikMan, or Red Cup.";
+            let foundKey = "";
+            let foundLabel = "";
+
+            if (bestMatch && highestScore > 0) {
+                reply = bestMatch.answer;
+                foundKey = bestMatch.charKey;
+                foundLabel = bestMatch.label;
+            }
+
+            setTimeout(() => {
+                addMessage(reply, "bot");
+                updateCharacterBox(foundKey, foundLabel);
+            }, 250);
+        }
+
+        function updateCharacterBox(charKey, labelText) {
+            const box = document.getElementById("char-display");
+            const container = document.getElementById("char-img-container");
+            const label = document.getElementById("char-label");
+
+            if (charKey && charSVGs[charKey]) {
+                container.innerHTML = charSVGs[charKey];
+                label.textContent = labelText;
+                box.style.display = "block";
+            } else {
+                box.style.display = "none";
+            }
+        }
+
+        function addMessage(text, sender) {
+            const messages = document.getElementById("messages");
+            const div = document.createElement("div");
+            div.className = "msg " + sender;
+            div.textContent = text;
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        let msgCount = 0;
+        const origSend = sendMessage;
+        sendMessage = function() {
+            const val = document.getElementById("userInput").value.trim();
+            origSend();
+            if (val) {
+                msgCount++;
+                if (msgCount % 5 === 0) {
+                    setTimeout(() => {
+                        const modal = document.getElementById("bfsi-ad");
+                        const vid = document.getElementById("ad-video");
+                        modal.style.display = "flex";
+                        vid.currentTime = 0;
+                        vid.play().catch(() => {});
+                    }, 500);
+                }
+            }
+        };
+
+        function closeBfsiAd() {
+            const modal = document.getElementById("bfsi-ad");
+            const vid = document.getElementById("ad-video");
+            vid.pause();
+            modal.style.display = "none";
+        }
+    </script>
+</body>
+</html>
